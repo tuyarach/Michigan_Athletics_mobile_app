@@ -91,11 +91,6 @@ document.querySelectorAll("[data-route]").forEach((button) => button.addEventLis
 function selectPass(passId) {
   state.pass = passId;
   const pass = passes[passId];
-  document.querySelectorAll(".pass-person").forEach((button) => {
-    const active = button.dataset.pass === passId;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-selected", String(active));
-  });
   document.querySelector("#pass-ticket-number").textContent = pass.ticket;
   document.querySelector("#pass-seat").textContent = pass.seat;
   ticketCarousel?.querySelectorAll(".digital-ticket").forEach((ticket) => ticket.classList.toggle("active", ticket.dataset.ticket === passId));
@@ -105,7 +100,6 @@ function selectPass(passId) {
   updatePassPreferences();
   setRoute(state.route, false);
 }
-document.querySelectorAll(".pass-person").forEach((button) => button.addEventListener("click", () => selectPass(button.dataset.pass)));
 function getClosestTicket() {
   if (!ticketCarousel) return null;
   const tickets = [...ticketCarousel.querySelectorAll(".digital-ticket")];

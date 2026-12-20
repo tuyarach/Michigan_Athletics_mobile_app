@@ -81,7 +81,7 @@
               </div>
               <article class="pass-card" aria-label="Selected game ticket">
                 <div class="match-row">
-                  <span class="match">Michigan <i>vs</i> Michigan State</span>
+                  <span class="match">Michigan <i>vs</i><br /><span class="match-opponent">Michigan State</span></span>
                   <span class="game-meta"><span class="pass-card-top" id="pass-ticket-number">TKT 8472 0194</span><span class="game-date" aria-label="October 10"><strong>10</strong><small>OCT</small></span></span>
                 </div>
                 <span class="pass-card-bottom"><span id="pass-seat">CLUB 320 · ROW 4 · SEAT 8</span></span>
@@ -105,8 +105,7 @@
               <button class="locate" type="button" aria-label="Center on your location"><svg><use href="#pin"></use></svg></button>
               <article class="route-sheet">
                 <button class="sheet-line" type="button" aria-label="Expand or collapse route details" aria-expanded="false"></button>
-                <p class="micro" id="route-kicker">YOUR ROUTE</p>
-                <div class="route-heading"><div><h2 id="route-title">Club 320 · Row 4</h2><p id="route-description">Light foot traffic via South concourse</p></div><strong id="route-time">3<span>min</span></strong></div>
+                <div class="route-heading"><div><h2 id="route-title">Club 320 · Row 4</h2></div><strong id="route-time">3<span>min</span></strong></div>
                 <label class="access-option"><span><svg><use href="#access"></use></svg> Accessible route</span><input type="checkbox" id="step-free" /><i></i></label>
                 <ol class="route-directions" id="route-directions" aria-label="Route directions" hidden></ol>
                 <div class="route-actions">
@@ -149,21 +148,21 @@
         <section class="modal pass-drawer" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-title" hidden>
           <div class="pass-drawer-backdrop" aria-hidden="true"></div>
           <div class="ticket-carousel" id="ticket-carousel" aria-label="Swipe through your digital passes">
-            <article class="digital-ticket" data-ticket="gerald">
-              <div class="ticket-event"><h2>Gerald Price</h2><div class="ticket-event-details"><span>OCT<br /><strong>10</strong></span><p><strong id="pass-title">Michigan vs.<br />Michigan State</strong></p></div></div>
+            <div class="ticket-slide"><article class="digital-ticket" data-ticket="gerald">
+              <div class="ticket-event"><div class="ticket-event-details"><span class="game-date" aria-label="October 10"><strong>10</strong><small>OCT</small></span><p><strong id="pass-title">Michigan <i>vs</i><br /><span class="match-opponent">Michigan State</span></strong></p></div></div>
               <img class="ticket-qr" src="images/sample_qr.png" alt="QR code for Gerald Price's stadium entry" />
               <div class="ticket-stub"><div><small>SECTION</small><strong>Club 320</strong></div><div><small>ROW</small><strong>4</strong></div><div><small>SEAT</small><strong>8</strong></div></div>
-            </article>
-            <article class="digital-ticket" data-ticket="alex">
-              <div class="ticket-event"><h2>Alex Price</h2><span class="ticket-accessibility"><svg><use href="#access"></use></svg> Accessible route</span><div class="ticket-event-details"><span>OCT<br /><strong>10</strong></span><p><strong>Michigan vs.<br />Michigan State</strong></p></div></div>
+            </article></div>
+            <div class="ticket-slide"><article class="digital-ticket" data-ticket="alex">
+              <div class="ticket-event"><div class="ticket-event-details"><span class="game-date" aria-label="October 10"><strong>10</strong><small>OCT</small></span><p><strong>Michigan <i>vs</i><br /><span class="match-opponent">Michigan State</span></strong></p></div></div>
               <img class="ticket-qr" src="images/sample_qr.png" alt="QR code for Alex Price's stadium entry" />
               <div class="ticket-stub"><div><small>SECTION</small><strong>Club 320</strong></div><div><small>ROW</small><strong>4</strong></div><div><small>SEAT</small><strong>9</strong></div></div>
-            </article>
-            <article class="digital-ticket" data-ticket="morgan">
-              <div class="ticket-event"><h2>Morgan Price</h2><div class="ticket-event-details"><span>OCT<br /><strong>10</strong></span><p><strong>Michigan vs.<br />Michigan State</strong></p></div></div>
+            </article></div>
+            <div class="ticket-slide"><article class="digital-ticket" data-ticket="morgan">
+              <div class="ticket-event"><div class="ticket-event-details"><span class="game-date" aria-label="October 10"><strong>10</strong><small>OCT</small></span><p><strong>Michigan <i>vs</i><br /><span class="match-opponent">Michigan State</span></strong></p></div></div>
               <img class="ticket-qr" src="images/sample_qr.png" alt="QR code for Morgan Price's stadium entry" />
               <div class="ticket-stub"><div><small>SECTION</small><strong>Club 320</strong></div><div><small>ROW</small><strong>4</strong></div><div><small>SEAT</small><strong>10</strong></div></div>
-            </article>
+            </article></div>
           </div>
           <button class="modal-close pass-drawer-close" type="button" data-close aria-label="Close"><svg><use href="#close"></use></svg></button>
         </section>

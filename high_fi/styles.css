@@ -19,7 +19,7 @@
 /* Refined physical ticket and depth carousel */
 .pass-card{display:block;min-height:0;padding:22px;overflow:hidden}.pass-card::after{inset:0;width:auto;height:auto;right:auto;top:auto;border-radius:0;background:linear-gradient(120deg,rgba(255,255,255,.13),transparent 32%,transparent 70%,rgba(255,255,255,.06));pointer-events:none}.pass-card-top,.match,.pass-card-bottom{display:flex;position:relative;z-index:1}.match{margin:28px 0 30px}.pass-card-bottom{padding:0}.ticket-divider{position:relative;z-index:1;top:auto;right:auto;left:auto;display:block;margin:16px -22px 14px;border-top:1px dashed rgba(255,255,255,.34)}.open-pass-button{margin-top:0}
 .pass-card{padding:22px}.pass-card-top{margin-bottom:22px}.match{margin:0}.pass-card-bottom{margin-top:27px}.ticket-divider{margin:17px -22px 16px}.open-pass-button{min-height:46px}
-.ticket-carousel{gap:0;padding:0 50px;scroll-padding:50px;align-items:center;perspective:1000px}.digital-ticket{flex-basis:calc(100% - 52px);min-height:465px;border:1px solid rgba(235,245,255,.52);background:linear-gradient(150deg,rgba(20,64,119,.88),rgba(3,20,51,.95));color:#fff;box-shadow:0 24px 55px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.26);backdrop-filter:blur(20px) saturate(145%);opacity:var(--ticket-opacity,.58);filter:brightness(var(--ticket-brightness,.7)) saturate(.82);transform:translateZ(-42px) scale(var(--ticket-scale,.88));transform-origin:center;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .24s ease,filter .24s ease}.digital-ticket.active{box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.32)}.digital-ticket::after{content:none}.ticket-event{padding:25px 23px 20px;border-bottom:1px solid rgba(255,255,255,.28);background:linear-gradient(105deg,rgba(3,18,48,.54),rgba(255,255,255,.08));}.ticket-event p{color:#d7e4f5}.ticket-event p strong{color:#fff}.ticket-qr{width:158px;height:158px;margin:32px auto 29px;border:10px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 12px 25px rgba(0,0,0,.25);background-color:#fdfdfb}.ticket-stub{margin-top:auto;padding:19px 22px 24px;border-top:1px dashed rgba(255,255,255,.5);background:rgba(2,16,43,.31)}.ticket-stub small{color:#b9c9dd}.ticket-stub strong{color:#fff}.drawer-instruction{padding:8px 15px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(2,16,43,.36);backdrop-filter:blur(10px)}
+.ticket-carousel{gap:0;padding:0 50px;scroll-padding:50px;align-items:center;perspective:none}.digital-ticket{flex-basis:calc(100% - 52px);min-height:465px;border:1px solid rgba(235,245,255,.52);background:linear-gradient(150deg,rgba(20,64,119,.88),rgba(3,20,51,.95));color:#fff;box-shadow:0 24px 55px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.26);backdrop-filter:blur(20px) saturate(145%);opacity:1;filter:none;transform:none;transform-origin:center;transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s ease}.digital-ticket.active{box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.32)}.digital-ticket::after{content:none}.ticket-event{padding:25px 23px 20px;border-bottom:1px solid rgba(255,255,255,.28);background:linear-gradient(105deg,rgba(3,18,48,.54),rgba(255,255,255,.08));}.ticket-event p{color:#d7e4f5}.ticket-event p strong{color:#fff}.ticket-qr{width:158px;height:158px;margin:32px auto 29px;border:10px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 12px 25px rgba(0,0,0,.25);background-color:#fdfdfb}.ticket-stub{margin-top:auto;padding:19px 22px 24px;border-top:1px dashed rgba(255,255,255,.5);background:rgba(2,16,43,.31)}.ticket-stub small{color:#b9c9dd}.ticket-stub strong{color:#fff}.drawer-instruction{padding:8px 15px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(2,16,43,.36);backdrop-filter:blur(10px)}
 @media(max-height:730px){.digital-ticket{min-height:405px}.ticket-qr{width:128px;height:128px;margin:20px auto}.ticket-event{padding:18px 21px}.ticket-stub{padding:14px 20px 18px}}
 
 /* Home ticket hierarchy and full-height navigation panel */
@@ -169,7 +169,7 @@ h1{color:var(--navy)}
 .locate{z-index:3}.route-sheet{z-index:4}
 
 /* Draggable route sheet, with a keyboard-accessible handle. */
-.route-sheet{height:342px;max-height:calc(100% - 16px);transition:height .24s ease,box-shadow .24s ease}
+.route-sheet{height:auto;max-height:calc(100% - 16px);transition:height .24s ease,box-shadow .24s ease}
 .route-sheet.is-expanded{height:calc(100% - 16px)}
 .route-sheet.is-dragging{transition:none;user-select:none}
 .sheet-line{display:block;width:58px;height:24px;margin:-4px auto 10px;padding:0;border:0;border-radius:999px;background:transparent;cursor:ns-resize;touch-action:none}
@@ -222,7 +222,7 @@ h1{color:var(--navy)}
 
 /* Calm pass drawer with reliable, shadow-safe horizontal swiping. */
 .pass-drawer{background:linear-gradient(160deg,#f7fafc,#e8eef5);overflow:hidden}.pass-drawer-backdrop{display:none}.pass-drawer::after{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.9),transparent 45%),linear-gradient(145deg,rgba(211,225,239,.42),transparent 60%)}
-.ticket-carousel{gap:14px;padding:32px 50px 42px;scroll-padding:50px;overflow-x:auto;overflow-y:hidden;touch-action:pan-y;cursor:grab}.ticket-carousel.is-dragging{cursor:grabbing;user-select:none}.digital-ticket{flex:0 0 calc(100% - 72px);min-height:442px;overflow:visible;border-color:rgba(16,46,82,.15);background:linear-gradient(150deg,#fff,#eef4f9);box-shadow:0 18px 34px rgba(17,48,85,.18),inset 0 1px 0 #fff;filter:none;opacity:var(--ticket-opacity,.58)}.digital-ticket.active{box-shadow:0 18px 34px rgba(17,48,85,.24),inset 0 1px 0 #fff}
+.ticket-carousel{gap:14px;padding:32px 50px 42px;scroll-padding:50px;overflow-x:auto;overflow-y:hidden;touch-action:pan-y;cursor:grab}.ticket-carousel.is-dragging{cursor:grabbing;user-select:none}.digital-ticket{flex:0 0 calc(100% - 72px);min-height:442px;overflow:visible;border-color:rgba(16,46,82,.15);background:linear-gradient(150deg,#fff,#eef4f9);box-shadow:0 18px 34px rgba(17,48,85,.18),inset 0 1px 0 #fff;filter:none;opacity:1}.digital-ticket.active{box-shadow:0 18px 34px rgba(17,48,85,.24),inset 0 1px 0 #fff}
 .ticket-event{display:block;padding:17px 20px 15px;border-bottom:1px solid rgba(16,46,82,.13);background:rgba(232,240,247,.68);color:var(--navy)}.ticket-event h2{margin:0 0 10px;color:var(--accessible-navy);font-size:23px;letter-spacing:-.035em;line-height:1}.ticket-event-details{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center}.ticket-event> .ticket-event-details>span{width:48px;height:48px;border:1px solid rgba(8,45,90,.14);border-radius:13px;background:rgba(8,45,90,.06);color:var(--accessible-navy);font-size:10px}.ticket-event> .ticket-event-details>span strong{font-size:19px}.ticket-event p{color:#526783;font-size:11px;line-height:1.25}.ticket-event p strong{margin-top:2px;color:var(--accessible-navy);font-size:16px;line-height:1.08}
 .ticket-qr{display:block;width:142px;height:142px;object-fit:contain;margin:27px auto 22px;padding:8px;border:1px solid rgba(8,45,90,.12);border-radius:16px;background:#fff;box-shadow:0 10px 22px rgba(17,48,85,.14)}
 .ticket-stub{grid-template-columns:1.4fr .7fr .7fr;gap:12px;margin-top:auto;padding:16px 20px 20px;border-top:1px dashed rgba(16,46,82,.2);background:rgba(255,255,255,.38)}.ticket-stub small{font-size:10px;color:#62748a}.ticket-stub strong{color:var(--accessible-navy);font-size:12px}
@@ -253,7 +253,7 @@ button:not(.wordmark),.pass-person,.action-row,.open-pass-button,.route-button,.
 
 /* Gentle pass browsing: resist quick movement, then glide to a card once the gesture ends. */
 .ticket-carousel{padding:30px 20px 76px;scroll-padding:20px;scroll-snap-type:x proximity;scroll-behavior:smooth}
-.digital-ticket{flex-basis:100%;transition:transform .58s cubic-bezier(.18,.76,.22,1),opacity .58s ease,filter .58s ease}
+.digital-ticket{flex-basis:100%;transition:transform .58s cubic-bezier(.18,.76,.22,1),filter .58s ease}
 .ticket-qr{box-shadow:none}
 .pass-drawer .pass-drawer-close{top:20px;right:20px;bottom:auto;left:auto;transform:none}
 
@@ -290,8 +290,6 @@ button:not(.wordmark),.pass-person,.action-row,.open-pass-button,.route-button,.
 .ticket-event p,.ticket-event p strong{text-align:left}
 .ticket-event p strong{font-size:19px;line-height:1.18}
 .ticket-event> .ticket-event-details>span{top:72px}
-.ticket-event.has-accessibility{min-height:142px}
-.ticket-accessibility{position:absolute;bottom:15px;left:20px;display:flex;align-items:center;gap:6px;color:var(--accessible-navy);font-size:12px;font-weight:800}.ticket-accessibility svg{width:16px;height:16px;color:var(--maize-text)}
 
 .route-path .route-outline{stroke:#1c2733;stroke-width:10}
 .route-path .route-destination-pin{stroke:#1c2733;stroke-width:3;stroke-dasharray:none}
@@ -321,9 +319,7 @@ button:not(.wordmark),.pass-person,.action-row,.open-pass-button,.route-button,.
 /* An app-wide reading-size preference preserves hierarchy while enlarging all key copy. */
 html.large-text h1{font-size:42px}html.large-text .micro{font-size:12px}html.large-text .intro{font-size:17px}html.large-text .field-countdown small{font-size:12px}html.large-text .field-countdown strong{font-size:34px}html.large-text .action-row strong{font-size:17px}html.large-text .action-row small{font-size:14px}html.large-text .pass-person{font-size:13px}html.large-text .match{font-size:28px}html.large-text .pass-card-top,html.large-text .pass-card-bottom,html.large-text .pass-preferences{font-size:13px}html.large-text .route-heading h2{font-size:22px}html.large-text .route-heading p,html.large-text .access-option{font-size:14px}html.large-text .route-directions p{font-size:15px}html.large-text .route-button,html.large-text .open-pass-button{font-size:15px}html.large-text .ticket-event h2{font-size:35px}html.large-text .ticket-event p strong{font-size:23px}html.large-text .ticket-stub small{font-size:11px}html.large-text .ticket-stub strong{font-size:19px}html.large-text .setting strong,html.large-text .quiet-row{font-size:15px}html.large-text .setting small{font-size:13px}html.large-text .nav-item{font-size:12px}
 
-/* The accessibility status is a quiet, centered chip beneath the eligible passholder. */
 .digital-ticket[data-ticket="alex"] .ticket-stub{padding-bottom:20px}
-.digital-ticket[data-ticket="alex"] .ticket-event .ticket-accessibility{position:static;display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;height:auto;min-height:0;box-sizing:border-box;margin:-3px auto 10px;padding:5px 11px;border:1px solid rgba(105,81,0,.25);border-radius:999px;background:rgba(255,203,5,.2);color:var(--maize-text);font-size:11px;font-weight:800;line-height:1;white-space:nowrap}.digital-ticket[data-ticket="alex"] .ticket-event .ticket-accessibility svg{width:14px;height:14px;color:var(--maize-text)}
 
 /* The launch blue lingers briefly, then dissolves directly into the ready app. */
 .app-launch-overlay{position:absolute;z-index:9999;inset:0;display:none;background:#00274c;opacity:0;pointer-events:none}
@@ -346,8 +342,8 @@ html,body,.app-shell{background:#000!important}
 
 /* A one-time field-access prompt follows the first pass-drawer dismissal. */
 .warmups-modal{inset:50% 17px auto;transform:translateY(-50%);border-color:rgba(16,46,82,.16);background:#edf1f6;color:var(--accessible-navy);box-shadow:0 18px 45px rgba(17,48,85,.18),inset 0 1px 0 #fff;animation:warmups-in .28s ease-out}
-.warmups-modal h2{color:var(--accessible-navy);font-weight:600;text-align:center}
-.warmups-modal.modal-small p{color:#243f61;text-align:center}
+.warmups-modal h2{color:var(--accessible-navy);font-size:22px;line-height:1.2;font-weight:600;text-align:left}
+.warmups-modal.modal-small p{color:#243f61;text-align:left}
 .warmup-actions{display:grid;gap:10px;margin-top:16px}
 .warmup-actions .route-button{margin-top:0}
 .warmups-not-now{min-height:46px;border:1px solid rgba(8,45,90,.2);background:rgba(255,255,255,.72);color:var(--accessible-navy);font-size:13px;font-weight:800}
@@ -388,4 +384,50 @@ html,body,.app-shell{background:#000!important}
 .ticket-carousel{padding:42px 20px 0}
 .pass-drawer .pass-drawer-close{position:static;flex:0 0 44px;align-self:center;margin-top:20px;transform:none}
 @media(max-height:730px){.ticket-carousel{padding:34px 20px 0}.pass-drawer .pass-drawer-close{margin-top:20px}}
+
+/* Straight profile dividers and a clear current route instruction. */
+button.quiet-row{border-radius:0}
+.access-option{font-weight:400}
+.route-sheet.directions-active .route-directions{gap:8px}
+.route-directions li{grid-template-columns:26px 1fr;padding:10px 12px;border:1px solid transparent;border-radius:var(--control-radius)}
+.route-directions li>span{width:26px;height:26px;background:rgba(8,45,90,.08);color:#526783}
+.route-directions p{color:#526783;font-weight:400}
+.route-directions .route-step-current{border-color:rgba(8,45,90,.2);background:rgba(255,255,255,.72);box-shadow:0 4px 12px rgba(8,45,90,.06)}
+.route-directions .route-step-current>span{background:var(--maize);color:var(--accessible-navy)}
+.route-directions .route-step-current p{color:var(--accessible-navy);font-weight:700}
+.route-directions .route-step-completed p{color:#62748a}
+html.large-text .warmups-modal h2{font-size:25px}
+
+/* The destination leads, with travel time as quiet supporting information. */
+.route-heading{align-items:baseline;gap:16px}
+.route-heading>div{flex:1;min-width:0}
+.route-heading h2{margin:0;color:var(--accessible-navy);font-size:24px;line-height:1.2;font-weight:700}
+.route-heading>strong{flex-shrink:0;color:#526783;font-size:18px;line-height:1.4;font-weight:400;letter-spacing:0;white-space:nowrap}
+.route-heading>strong span{display:inline;margin:0 0 0 4px;color:inherit;font-size:12px;font-weight:400}
+html.large-text .route-heading h2{font-size:28px}
+html.large-text .route-heading>strong{font-size:20px}
+html.large-text .route-heading>strong span{font-size:14px}
+
+/* Every pass stays fully visible and settles at the center of its carousel. */
+.ticket-carousel{position:relative;width:100%;min-width:0;perspective:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px}
+.ticket-carousel.is-dragging{scroll-snap-type:none;scroll-behavior:auto}
+.ticket-slide{flex:0 0 100%;min-width:0;position:relative;scroll-snap-align:center;perspective:1000px;perspective-origin:center}
+.digital-ticket{width:100%;min-width:0;opacity:1;transform:translateZ(-42px) scale(var(--ticket-scale,.88));transform-origin:center;transition:transform .58s cubic-bezier(.18,.76,.22,1);scroll-snap-align:none}
+.ticket-event{min-height:0}
+.ticket-event> .ticket-event-details>span{align-content:center;gap:1px;line-height:1}
+.ticket-event> .ticket-event-details>span small{font-size:10px;line-height:1}
+.ticket-event> .ticket-event-details>span strong{margin:0;line-height:1}
+
+/* Borderless primary actions retain a clear shape and keyboard focus. */
+.route-button,.open-pass-button{border:0;background:var(--accessible-navy);color:var(--maize);box-shadow:0 8px 18px rgba(8,45,90,.16)}
+
+/* The home pass and digital tickets share matchup and date typography. */
+.match-row .match,.ticket-event p strong{color:var(--accessible-navy);font-size:23px;font-weight:740;line-height:1.22;letter-spacing:-.033em}
+.match i,.ticket-event p strong i{color:var(--maize-text);font-size:16px;font-style:normal;font-weight:500}
+.game-date,.ticket-event> .ticket-event-details>.game-date{display:grid;align-content:center;place-items:center;gap:1px;width:54px;height:54px;min-height:54px;border:1px solid rgba(16,46,82,.18);border-radius:12px;background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 5px 10px rgba(17,48,85,.08);color:var(--accessible-navy);text-align:center}
+.game-date strong,.ticket-event> .ticket-event-details>.game-date strong{margin:0;font-size:23px;font-weight:700;line-height:1;letter-spacing:-.06em}
+.game-date small,.ticket-event> .ticket-event-details>.game-date small{margin:0;color:var(--maize-text);font-size:12px;font-weight:800;line-height:1;letter-spacing:.08em}
+html.large-text .match-row .match,html.large-text .ticket-event p strong{font-size:28px}
+.match-row .match{display:block}
+.match-opponent{white-space:nowrap}
 

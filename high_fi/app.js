@@ -1,11 +1,11 @@
-const state = { route: "seat", stepFree: false, modal: null, navigating: false, warmupsPromptSeen: false, preferences: { stepFree: false, largeText: false, widePaths: false, restrooms: false, lowCrowd: false } };
+const state = { route: "seat", currentStep: 0, stepFree: false, modal: null, navigating: false, warmupsPromptSeen: false, preferences: { stepFree: false, largeText: false, widePaths: false, restrooms: false, lowCrowd: false } };
 const routes = {
   seat: {
-    title: "Club 320 · Row 4", detail: "Light foot traffic via South concourse", time: 3, kicker: "YOUR ROUTE",
+    title: "Club 320 · Row 4", time: 3,
     steps: ["Continue through Gate 4 and keep right past guest services.", "Turn left and you'll see the South Concourse. Follow it toward Club 320.", "Enter Club 320; your seat is on the aisle in Row 4."]
   },
   field: {
-    title: "Pregame field access", detail: "Enter through Tunnel 1", time: 5, kicker: "FIELD ACCESS",
+    title: "Pregame field access", time: 5,
     steps: ["Turn toward the South Concourse and follow it toward Section 1.", "You'll see Tunnel 1 on your right; enter with your digital pass ready.", "Follow the field-access signs; access closes at 11:45 AM."]
   }
 };
@@ -26,17 +26,22 @@ let toastTimer;
 function showScreen(id) { views.forEach((view) => { const active = view.id === id; view.hidden = !active; view.classList.toggle("active", active); }); navItems.forEach((item) => item.classList.toggle("active", item.dataset.screen === id)); }
 function renderRouteDirections(steps) {
   const directions = document.querySelector("#route-directions");
-  directions.innerHTML = steps.map((step, index) => `<li><span>${index + 1}</span><p>${step}</p></li>`).join("");
+  directions.innerHTML = steps.map((step, index) => {
+    const status = index < state.currentStep ? "completed" : index === state.currentStep ? "current" : "upcoming";
+    return `<li class="route-step-${status}"${status === "current" ? ' aria-current="step"' : ""}>
+      <span aria-hidden="true">${status === "completed" ? "✓" : index + 1}</span>
+      <div><p>${step}</p></div>
+    </li>`;
+  }).join("");
 }
 function updateRoutePath() {
   document.querySelector(".route-path").classList.toggle("accessible", state.stepFree);
 }
 function setRoute(route, showMap = true) {
   state.route = route;
+  state.currentStep = 0;
   const current = routes[route];
-  document.querySelector("#route-kicker").textContent = current.kicker;
   document.querySelector("#route-title").textContent = current.title;
-  document.querySelector("#route-description").textContent = state.stepFree ? `${current.detail} · Accessible path` : current.detail;
   document.querySelector("#route-time").innerHTML = `${current.time + (state.stepFree ? 1 : 0)}<span>min</span>`;
   updateRoutePath();
   renderRouteDirections(current.steps);
@@ -49,11 +54,15 @@ function setRoute(route, showMap = true) {
   document.querySelector("#start-route").innerHTML = 'Start route <svg><use href="#arrow"></use></svg>';
   if (showMap) showScreen("map-view");
 }
+function getTicketScrollLeft(ticket) {
+  const slide = ticket.parentElement;
+  return slide.offsetLeft - (ticketCarousel.clientWidth - slide.clientWidth) / 2;
+}
 function scrollToSelectedTicket(behavior = "smooth") {
   const ticket = ticketCarousel?.querySelector(`[data-ticket="${state.pass}"]`);
   if (!ticket) return;
-  ticketCarousel.scrollTo({ left: ticket.offsetLeft - (ticketCarousel.clientWidth - ticket.clientWidth) / 2, behavior });
-  requestAnimationFrame(updateTicketDepth);
+  ticketCarousel.scrollTo({ left: getTicketScrollLeft(ticket), behavior });
+  updateTicketDepth();
 }
 function openModal(id) { closeModal(); const modal = document.querySelector(`#${id}`); state.modal = id; scrim.hidden = false; modal.hidden = false; if (id === "pass-modal") requestAnimationFrame(() => scrollToSelectedTicket("auto")); modal.querySelector("[data-close]").focus(); }
 function closeModal() {
@@ -99,21 +108,16 @@ function selectPass(passId) {
 document.querySelectorAll(".pass-person").forEach((button) => button.addEventListener("click", () => selectPass(button.dataset.pass)));
 function getClosestTicket() {
   if (!ticketCarousel) return null;
-  const center = ticketCarousel.scrollLeft + ticketCarousel.clientWidth / 2;
   const tickets = [...ticketCarousel.querySelectorAll(".digital-ticket")];
   return tickets.reduce((best, ticket) => (
-    Math.abs(ticket.offsetLeft + ticket.clientWidth / 2 - center) < Math.abs(best.offsetLeft + best.clientWidth / 2 - center) ? ticket : best
-  ));
+    Math.abs(getTicketScrollLeft(ticket) - ticketCarousel.scrollLeft) < Math.abs(getTicketScrollLeft(best) - ticketCarousel.scrollLeft) ? ticket : best
+  ), tickets[0]);
 }
 function updateTicketDepth() {
   if (!ticketCarousel) return;
-  const center = ticketCarousel.scrollLeft + ticketCarousel.clientWidth / 2;
-  const tickets = [...ticketCarousel.querySelectorAll(".digital-ticket")];
-  tickets.forEach((ticket) => {
-    const distance = Math.min(Math.abs(ticket.offsetLeft + ticket.clientWidth / 2 - center) / (ticketCarousel.clientWidth * 0.65), 1);
-    ticket.style.setProperty("--ticket-scale", String(1 - distance * 0.12));
-    ticket.style.setProperty("--ticket-opacity", String(1 - distance * 0.38));
-    ticket.style.setProperty("--ticket-brightness", String(1 - distance * 0.22));
+  ticketCarousel.querySelectorAll(".digital-ticket").forEach((ticket) => {
+    const distance = Math.min(Math.abs(getTicketScrollLeft(ticket) - ticketCarousel.scrollLeft) / (ticketCarousel.clientWidth * .65), 1);
+    ticket.style.setProperty("--ticket-scale", String(1 - distance * .12));
   });
 }
 let ticketSettleTimer;
@@ -123,6 +127,10 @@ function settleTicketSelection() {
     if (ticketDrag) return;
     const closest = getClosestTicket();
     if (closest && closest.dataset.ticket !== state.pass) selectPass(closest.dataset.ticket);
+    if (closest) {
+      const left = getTicketScrollLeft(closest);
+      if (Math.abs(ticketCarousel.scrollLeft - left) > 1) ticketCarousel.scrollTo({ left, behavior: "smooth" });
+    }
   }, 720);
 }
 ticketCarousel?.addEventListener("scroll", () => { updateTicketDepth(); settleTicketSelection(); }, { passive: true });
@@ -131,6 +139,7 @@ ticketCarousel?.addEventListener("pointerdown", (event) => {
   ticketDrag = { x: event.clientX, scrollLeft: ticketCarousel.scrollLeft, pointerId: event.pointerId };
   ticketCarousel.setPointerCapture(event.pointerId);
   ticketCarousel.classList.add("is-dragging");
+  clearTimeout(ticketSettleTimer);
 });
 ticketCarousel?.addEventListener("pointermove", (event) => {
   if (!ticketDrag || event.pointerId !== ticketDrag.pointerId) return;
@@ -142,7 +151,7 @@ function finishTicketDrag(event) {
   ticketCarousel.classList.remove("is-dragging");
   ticketDrag = null;
   const closest = getClosestTicket();
-  if (closest) ticketCarousel.scrollTo({ left: closest.offsetLeft - (ticketCarousel.clientWidth - closest.clientWidth) / 2, behavior: "smooth" });
+  if (closest) ticketCarousel.scrollTo({ left: getTicketScrollLeft(closest), behavior: "smooth" });
   settleTicketSelection();
 }
 ticketCarousel?.addEventListener("pointerup", finishTicketDrag);
@@ -166,6 +175,7 @@ const startRouteButton = document.querySelector("#start-route");
 const cancelRouteButton = document.querySelector("#cancel-route");
 startRouteButton.addEventListener("click", (event) => {
   if (state.navigating) { openModal("pass-modal"); return; }
+  state.currentStep = 0;
   renderRouteDirections(routes[state.route].steps);
   document.querySelector("#route-directions").hidden = false;
   document.querySelector(".route-sheet").classList.add("directions-active");
@@ -174,7 +184,6 @@ startRouteButton.addEventListener("click", (event) => {
   state.navigating = true;
   cancelRouteButton.hidden = false;
   event.currentTarget.innerHTML = 'View open ticket <svg><use href="#pass"></use></svg>';
-  showToast("Navigation started. We’ll keep your route calm and clear.");
 });
 document.querySelector("#warmups-navigate").addEventListener("click", () => {
   closeModal();
@@ -183,12 +192,12 @@ document.querySelector("#warmups-navigate").addEventListener("click", () => {
 });
 cancelRouteButton.addEventListener("click", () => {
   state.navigating = false;
+  state.currentStep = 0;
   document.querySelector("#route-directions").hidden = true;
   routeSheet.classList.remove("directions-active");
   routeSheet.style.removeProperty("height");
   cancelRouteButton.hidden = true;
   startRouteButton.innerHTML = 'Start route <svg><use href="#arrow"></use></svg>';
-  showToast("Navigation cancelled.");
 });
 const countdownTime = document.querySelector("#field-countdown-time");
 let fieldAccessRemaining = 105 * 60;
